@@ -42,7 +42,6 @@
   --topbar-bg: rgba(4,16,31,.76);
   --logo-filter: none;
   --snow-cap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 16' preserveAspectRatio='none'%3E%3Cpath d='M0 16V11C6 7 18 7 24 11C30 15 42 15 48 11C54 7 66 7 72 11C78 15 90 15 96 11C102 7 114 7 120 11C126 15 138 15 144 11C150 7 162 7 168 11C174 15 186 15 192 11C198 7 210 7 216 11C222 15 234 15 240 11V16Z' fill='%23f2fbff' fill-opacity='.96'/%3E%3C/svg%3E");
-  --button-snow-cap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cpath d='M11 1H289C296 1 300 5 300 12V17C287 17 275 9 263 9C250 9 237 17 225 17C212 17 200 9 188 9C175 9 162 17 150 17C137 17 125 9 113 9C100 9 87 17 75 17C62 17 50 9 38 9C25 9 12 17 0 17V12C0 5 4 1 11 1Z' fill='%23f5fbff'/%3E%3C/svg%3E");
 
   --radius-sm: 8px;
   --radius: 12px;
@@ -1201,19 +1200,6 @@ figcaption{
   -webkit-backdrop-filter: blur(12px) saturate(1.15);
   backdrop-filter: blur(12px) saturate(1.15);
   transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease, color .18s ease;
-}
-
-.btn::before{
-  content: "";
-  position: absolute;
-  top: -7px;
-  left: 4px;
-  right: 4px;
-  height: 22px;
-  border-radius: 8px 8px 4px 4px;
-  background: var(--button-snow-cap) no-repeat center / 100% 100%;
-  filter: drop-shadow(0 1px 1px rgba(191,225,245,.5));
-  pointer-events: none;
 }
 
 .btn svg{ width: 15px; height: 15px; }
