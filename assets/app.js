@@ -57,26 +57,41 @@
 
   function setupSnowEasterEgg(){
     if(!document.body.classList.contains('home')) return;
-    var secret = 'mokoko';
     var typed = '';
-    var cleanupTimer = 0;
+    var friendTimer = 0;
+    var snowTimer = 0;
     var toastTimer = 0;
+    var secrets = {
+      mokoko: { message: 'A little more magic for the Mokoko community.', snow: true },
+      penguin: {
+        message: 'A tiny penguin waddled in from the snow.',
+        art: '<svg class="winter-friend__art" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="106" rx="34" ry="7" fill="#061421" opacity=".28"/><path d="M30 101c-8-14-11-34-7-55C28 19 43 9 61 10c20 1 32 19 34 43 2 20-3 39-12 49-13 12-40 12-53-1Z" fill="#10243a" stroke="#bceeff" stroke-width="3"/><path d="M39 96c-6-12-8-29-4-46 4-17 13-27 26-27 15 0 24 13 27 30 3 17 0 34-7 45-12 8-30 8-42-2Z" fill="#f3fbff"/><ellipse cx="49" cy="47" rx="4" ry="5" fill="#10243a"/><ellipse cx="72" cy="47" rx="4" ry="5" fill="#10243a"/><path d="m51 58 10 8 10-8-10-4Z" fill="#ffc85c" stroke="#e49a39" stroke-width="2" stroke-linejoin="round"/><path d="M34 79c15 8 36 8 55-1l-2 12c-16 9-35 9-51 1Z" fill="#75d9f3"/><path d="M43 101 31 108c-4 3-2 6 3 6h20l4-9M77 101l12 7c4 3 2 6-3 6H66l-4-9" fill="#ffc85c" stroke="#e49a39" stroke-width="2" stroke-linejoin="round"/></svg>',
+        label: 'Dismiss the winter penguin'
+      },
+      santa: {
+        message: 'A very festive cat says meow-rry Christmas.',
+        art: '<svg class="winter-friend__art" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="106" rx="36" ry="7" fill="#061421" opacity=".28"/><path d="M28 52 24 21l25 16c8-3 16-3 24 0l24-16-3 34c9 12 11 28 5 41-7 16-21 22-40 22s-34-6-41-22c-6-14-4-31 10-44Z" fill="#71879a" stroke="#d8efff" stroke-width="3" stroke-linejoin="round"/><path d="m33 31 12 13-14 3ZM88 31 76 44l14 3Z" fill="#efb6c7"/><path d="M38 77c0-7 5-12 11-12s10 5 10 12M62 77c0-7 5-12 11-12s10 5 10 12" fill="none" stroke="#182d42" stroke-width="4" stroke-linecap="round"/><path d="m55 84 5 4 5-4Z" fill="#f3a5bb"/><path d="M60 88c-1 6-6 7-10 5M60 88c1 6 6 7 10 5" fill="none" stroke="#182d42" stroke-width="2" stroke-linecap="round"/><path d="M31 83 11 79M31 91 12 94M89 83l20-4M89 91l19 3" fill="none" stroke="#d8efff" stroke-width="2" stroke-linecap="round"/><path d="M36 42 46 12 84 20 96 48c-18-9-42-11-60-6Z" fill="#e84b5b" stroke="#a72d45" stroke-width="2" stroke-linejoin="round"/><path d="m46 12 8-10 15 15Z" fill="#e84b5b" stroke="#a72d45" stroke-width="2" stroke-linejoin="round"/><path d="m46 12 8-10 15 15-12-3Z" fill="#fff6ec"/><path d="M35 41c16-6 39-3 59 5l-4 10c-20-8-41-10-59-5Z" fill="#fff6ec" stroke="#d9e8f0" stroke-width="2"/><circle cx="53" cy="7" r="7" fill="#fff6ec" stroke="#d9e8f0" stroke-width="2"/><path d="M45 115c-5-7-5-17-1-24M76 115c5-7 5-17 1-24" fill="none" stroke="#d8efff" stroke-width="3" stroke-linecap="round"/></svg>',
+        label: 'Dismiss the Santa-hat cat'
+      }
+    };
 
     document.addEventListener('keydown', function(e){
       if(e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey) return;
       if(e.target && (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable)) return;
 
-      typed = (typed + e.key.toLowerCase()).slice(-secret.length);
-      if(typed !== secret) return;
+      typed = (typed + e.key.toLowerCase()).slice(-7);
+      var secret = Object.keys(secrets).find(function(word){ return typed.slice(-word.length) === word; });
+      if(!secret) return;
+      var surprise = secrets[secret];
 
       var decor = document.getElementById('holidayDecor');
-      if(decor){
-        window.clearTimeout(cleanupTimer);
+      if(decor && surprise.snow){
+        window.clearTimeout(snowTimer);
         var flakes = document.createElement('div');
         flakes.className = 'secret-snow';
         flakes.innerHTML = flakeLayer(28, 12, 22, 6, 10, .62, .96, 'flake-secret');
         decor.appendChild(flakes);
-        cleanupTimer = window.setTimeout(function(){ flakes.remove(); }, 10500);
+        snowTimer = window.setTimeout(function(){ flakes.remove(); }, 10500);
       }
 
       var toast = document.getElementById('snowSecretToast');
@@ -88,10 +103,24 @@
         toast.setAttribute('aria-live', 'polite');
         document.body.appendChild(toast);
       }
-      toast.textContent = 'A little more magic for the Mokoko community.';
+      toast.textContent = surprise.message;
       toast.classList.add('is-visible');
       window.clearTimeout(toastTimer);
       toastTimer = window.setTimeout(function(){ toast.classList.remove('is-visible'); }, 2800);
+
+      if(surprise.art){
+        var oldFriend = document.querySelector('.winter-friend');
+        if(oldFriend) oldFriend.remove();
+        window.clearTimeout(friendTimer);
+        var friend = document.createElement('button');
+        friend.type = 'button';
+        friend.className = 'winter-friend winter-friend--' + secret;
+        friend.setAttribute('aria-label', surprise.label);
+        friend.innerHTML = surprise.art + '<span class="winter-friend__sparkle" aria-hidden="true">✦</span>';
+        friend.addEventListener('click', function(){ friend.remove(); });
+        document.body.appendChild(friend);
+        friendTimer = window.setTimeout(function(){ friend.remove(); }, 9000);
+      }
     });
   }
 
@@ -102,7 +131,7 @@
 
   // ---- Welcome-page loading screen ------------------------------------------
   // Only index.html includes #pageLoader. It covers the first paint (and the
-  // page-entrance animations underneath), then lifts away once the document
+  // page-entrance animations underneath), then fades away once the document
   // and fonts are ready. With reduced motion, CSS hides it immediately.
   function setupPageLoader(){
     var loader = document.getElementById('pageLoader');

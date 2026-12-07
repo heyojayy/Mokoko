@@ -41,15 +41,16 @@ settles along the top edges of cards, callouts and panels for a cosy winter
 look.
 
 There is no theme switcher. The single winter palette is shared by every page.
-Typing `mokoko` on the welcome page reveals a small snowfall easter egg.
+On the welcome page, typing `mokoko` reveals extra snow; `penguin` or `santa`
+summons one of two custom winter friends.
 The homepage's “Mokoko!” heading uses a looping glacier-blue and white gradient.
 
 The site also uses progressive motion: a short cross-document View Transition
 between internal pages, scroll reveals and card hover effects. Browsers without
 View Transition support use normal navigation without a scripted fade or delay.
 Reveals reset once they leave the bottom of the viewport while scrolling up, so
-the same section fades in again on the next pass. The welcome page has a short
-branded loading screen. Everything respects
+the same section fades in again on the next pass. The welcome page has a branded loading screen that fades away once the page
+and fonts are ready. Everything respects
 `prefers-reduced-motion`, and `MOKOKO_WIKI.revealAll()` reveals any content
 still waiting below the fold.
 

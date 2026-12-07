@@ -1,4 +1,4 @@
-const CACHE_NAME = "mokoko-wiki-v24";
+const CACHE_NAME = "mokoko-wiki-v25";
 const CORE_ASSETS = [
   "/",
   "/getting-started/joining", "/getting-started/rules",

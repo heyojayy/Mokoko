@@ -42,6 +42,7 @@
   --topbar-bg: rgba(4,16,31,.76);
   --logo-filter: none;
   --snow-cap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 16' preserveAspectRatio='none'%3E%3Cpath d='M0 16V11C6 7 18 7 24 11C30 15 42 15 48 11C54 7 66 7 72 11C78 15 90 15 96 11C102 7 114 7 120 11C126 15 138 15 144 11C150 7 162 7 168 11C174 15 186 15 192 11C198 7 210 7 216 11C222 15 234 15 240 11V16Z' fill='%23f2fbff' fill-opacity='.96'/%3E%3C/svg%3E");
+  --button-snow-cap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 22' preserveAspectRatio='none'%3E%3Cpath d='M0 0H300V9C296 14 292 18 287 16C280 14 277 8 270 9C260 11 259 17 251 16C241 15 240 8 232 8C223 8 220 14 211 14C200 14 197 8 189 8C180 8 177 15 168 15C157 15 156 8 147 8C137 8 132 14 125 13C116 12 113 6 105 7C96 8 91 15 83 14C73 13 72 7 63 8C54 9 49 15 40 14C31 13 28 8 20 9C12 9 9 14 0 12Z' fill='%23f5fbff'/%3E%3C/svg%3E");
 
   --radius-sm: 8px;
   --radius: 12px;
@@ -303,7 +304,9 @@ body.home.scrolled .topbar::after,
 body.scrolled .topbar::after{ opacity: .75; }
 
 body.home .topbar{
-  background: transparent;
+  background:
+    radial-gradient(ellipse at 50% 44%, rgba(76,157,225,.13), transparent 50%),
+    linear-gradient(145deg, #07162a, #081a32 52%, #0c2340);
   border-bottom-color: transparent;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
@@ -1179,6 +1182,7 @@ figcaption{
 
 /* --------------------------------------------------------------- Buttons */
 .btn{
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1197,6 +1201,19 @@ figcaption{
   -webkit-backdrop-filter: blur(12px) saturate(1.15);
   backdrop-filter: blur(12px) saturate(1.15);
   transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease, color .18s ease;
+}
+
+.btn::before{
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 3px;
+  right: 3px;
+  height: 17px;
+  border-radius: 7px 7px 3px 3px;
+  background: var(--button-snow-cap) no-repeat center / 100% 100%;
+  filter: drop-shadow(0 1px 1px rgba(5,18,30,.24));
+  pointer-events: none;
 }
 
 .btn svg{ width: 15px; height: 15px; }
@@ -1880,15 +1897,10 @@ figcaption{
   gap: 24px;
   padding: clamp(22px, 3.6vw, 36px) clamp(20px, 5vw, 64px) clamp(26px, 4vw, 46px);
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 50% 44%, rgba(76,157,225,.13), transparent 50%),
-    linear-gradient(145deg, #07162a, #081a32 52%, #0c2340);
+  background: transparent;
   color: var(--text);
   pointer-events: auto;
-  transition:
-    transform .72s cubic-bezier(.22,1,.36,1),
-    opacity .3s ease .12s,
-    visibility 0s linear .82s;
+  transition: opacity .42s ease, visibility 0s linear .42s;
 }
 
 .page-loader::before{
@@ -1907,7 +1919,6 @@ figcaption{
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateY(-100%);
 }
 
 .page-loader[hidden]{ display: none; }
@@ -2339,6 +2350,65 @@ main h2.reveal-in::before{ transition: transform .5s cubic-bezier(.22,1,.36,1) .
 .easter-toast.is-visible{
   opacity: 1;
   transform: translateY(0);
+}
+
+.winter-friend{
+  position: fixed;
+  left: max(20px, env(safe-area-inset-left));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 221;
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 124px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  filter: drop-shadow(0 12px 18px rgba(0,0,0,.32));
+  animation: friendArrive .55s cubic-bezier(.22,1,.36,1) both, friendWaddle 2.8s ease-in-out .55s infinite;
+}
+
+.winter-friend__art{
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.winter-friend__sparkle{
+  position: absolute;
+  top: 5px;
+  right: 4px;
+  color: #dff6ff;
+  font-size: 1.25rem;
+  text-shadow: 0 0 12px rgba(170,230,255,.9);
+  animation: sparkle 2.2s ease-in-out infinite;
+}
+
+.winter-friend:focus-visible{
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
+  border-radius: 50%;
+}
+
+@keyframes friendArrive{
+  from{ opacity: 0; transform: translate(-20px,18px) scale(.65) rotate(-8deg); }
+  to{ opacity: 1; transform: translate(0,0) scale(1) rotate(0); }
+}
+
+@keyframes friendWaddle{
+  0%, 100%{ rotate: -2deg; translate: 0 0; }
+  50%{ rotate: 2deg; translate: 0 -4px; }
+}
+
+@media (max-width: 600px){
+  .winter-friend{
+    left: max(10px, env(safe-area-inset-left));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: 88px;
+    height: 100px;
+  }
 }
 
 /* Snow settles on the top edge of cards, callouts and panels. */
