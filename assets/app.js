@@ -18,7 +18,7 @@
     try{ window.scrollTo(0, 0); }catch(e){}
   }
 
-  function flakeLayer(count, minSize, maxSize, minDur, maxDur, minOpacity, maxOpacity){
+  function flakeLayer(count, minSize, maxSize, minDur, maxDur, minOpacity, maxOpacity, extraClass){
     var out = '';
     for(var i = 0; i < count; i++){
       var left = Math.round(Math.random() * 100);
@@ -26,11 +26,13 @@
       var duration = (Math.random() * (maxDur - minDur) + minDur).toFixed(1);
       var delay = (-Math.random() * duration).toFixed(1);
       var drift = Math.round(Math.random() * 160 - 80);
+      var spin = Math.round(Math.random() * 140 - 70);
       var opacity = (Math.random() * (maxOpacity - minOpacity) + minOpacity).toFixed(2);
-      out += '<span class="flake" style="left:' + left
-        + '%;width:' + size + 'px;height:' + size + 'px;--fall-dur:' + duration
+      out += '<span class="flake' + (extraClass ? ' ' + extraClass : '') + '" style="left:' + left
+        + '%;font-size:' + size + 'px;--fall-dur:' + duration
         + 's;--fall-delay:' + delay + 's;--fall-drift:' + drift
-        + 'px;opacity:' + opacity + '"></span>';
+        + 'px;--fall-spin:' + spin
+        + 'deg;opacity:' + opacity + '"></span>';
     }
     return out;
   }
@@ -47,10 +49,50 @@
     // Two layers give the snowfall depth: fine distant flakes and larger,
     // faster flakes closer to the viewer.
     decor.innerHTML =
-      flakeLayer(34, 1.4, 3.0, 18, 30, .22, .52)
-      + flakeLayer(24, 3.0, 6.2, 10, 20, .48, .9);
+      flakeLayer(36, 8, 14, 18, 30, .3, .64)
+      + flakeLayer(20, 14, 21, 12, 22, .48, .88);
 
     document.body.appendChild(decor);
+  }
+
+  function setupSnowEasterEgg(){
+    if(!document.body.classList.contains('home')) return;
+    var secret = 'mokoko';
+    var typed = '';
+    var cleanupTimer = 0;
+    var toastTimer = 0;
+
+    document.addEventListener('keydown', function(e){
+      if(e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey) return;
+      if(e.target && (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable)) return;
+
+      typed = (typed + e.key.toLowerCase()).slice(-secret.length);
+      if(typed !== secret) return;
+
+      var decor = document.getElementById('holidayDecor');
+      if(decor){
+        window.clearTimeout(cleanupTimer);
+        var flakes = document.createElement('div');
+        flakes.className = 'secret-snow';
+        flakes.innerHTML = flakeLayer(28, 12, 22, 6, 10, .62, .96, 'flake-secret');
+        decor.appendChild(flakes);
+        cleanupTimer = window.setTimeout(function(){ flakes.remove(); }, 10500);
+      }
+
+      var toast = document.getElementById('snowSecretToast');
+      if(!toast){
+        toast = document.createElement('div');
+        toast.id = 'snowSecretToast';
+        toast.className = 'easter-toast';
+        toast.setAttribute('role', 'status');
+        toast.setAttribute('aria-live', 'polite');
+        document.body.appendChild(toast);
+      }
+      toast.textContent = 'A little more magic for the Mokoko community.';
+      toast.classList.add('is-visible');
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(function(){ toast.classList.remove('is-visible'); }, 2800);
+    });
   }
 
   function prefersReducedMotion(){
@@ -73,7 +115,7 @@
     var progressBar = loader.querySelector('[data-loader-progress]');
     var progressCount = loader.querySelector('[data-loader-count]');
     var started = performance.now();
-    var minTime = 900;
+    var minTime = 520;
     var loaded = document.readyState === 'complete';
     var fontsDone = false;
     var finished = false;
@@ -138,10 +180,11 @@
     setProgress(0.04);
     window.requestAnimationFrame(tick);
     // Never leave the welcome page behind a curtain if a font or asset stalls.
-    window.setTimeout(function(){ finish(true); }, 6500);
+    window.setTimeout(function(){ finish(true); }, 3200);
   }
 
   setupSnowfall();
+  setupSnowEasterEgg();
 
   setupPageLoader();
 
@@ -539,9 +582,10 @@
 
       e.preventDefault();
       document.body.classList.add('is-leaving');
-      window.setTimeout(function(){ window.location.href = link.href; }, 190);
-      // If the browser refuses the navigation, do not leave the page covered.
-      window.setTimeout(function(){ document.body.classList.remove('is-leaving'); }, 4000);
+      window.setTimeout(function(){ window.location.href = link.href; }, 145);
+      // If navigation is cancelled, restore the current page rather than
+      // leaving its content faded out.
+      window.setTimeout(function(){ document.body.classList.remove('is-leaving'); }, 1800);
     });
 
     // Returning through the back/forward cache must not restore the curtain.

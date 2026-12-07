@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Mokoko Community snowflake mark</title>
+  <defs>
+    <linearGradient id="ice" x1="20" y1="12" x2="108" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f2fbff"/>
+      <stop offset=".48" stop-color="#8de5ff"/>
+      <stop offset="1" stop-color="#899fff"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="15" y1="10" x2="113" y2="118" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#65cfff"/>
+      <stop offset="1" stop-color="#536fd4"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="34" fill="#081a32"/>
+  <rect x="5" y="5" width="118" height="118" rx="33" stroke="url(#glass)" stroke-opacity=".72" stroke-width="2"/>
+  <path d="M64 22v84M27.64 43l72.72 42M27.64 85l72.72-42" stroke="url(#ice)" stroke-linecap="round" stroke-width="5"/>
+  <path d="m64 22-8 9m8-9 8 9M64 106l-8-9m8 9 8-9M27.64 43l12-.5m-12 .5 4-11m68.72 53 4 11m-4-11 12-.5M27.64 85l4 11m-4-11 12 .5m60.72-42-4-11m4 11 12 .5" fill="none" stroke="url(#ice)" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <circle cx="64" cy="64" r="8" fill="#f2fbff"/>
+</svg>

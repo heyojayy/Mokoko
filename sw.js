@@ -1,4 +1,4 @@
-const CACHE_NAME = "mokoko-wiki-v16";
+const CACHE_NAME = "mokoko-wiki-v18";
 const CORE_ASSETS = [
   "/", "/index.html",
   "/getting-started/welcome.html", "/getting-started/joining.html", "/getting-started/rules.html",
@@ -7,8 +7,8 @@ const CORE_ASSETS = [
   "/fishing/index.html", "/fishing/selling.html", "/fishing/augments.html", "/fishing/baits.html",
   "/tycoon/restaurant-tycoon.html",
   "/community/ranks.html", "/community/events.html", "/community/faq.html",
-  "/assets/style.css", "/assets/shell.js", "/assets/app.js", "/assets/logo.png", "/assets/manifest.json", "/assets/holiday-bg.svg",
-  "/assets/icon-192.png", "/assets/icon-512.png"
+  "/assets/style.css", "/assets/shell.js", "/assets/app.js", "/assets/logo.png", "/assets/manifest.json", "/assets/holiday-bg.svg", "/assets/brand-mark.svg",
+  "/assets/icon-180.png", "/assets/icon-192.png", "/assets/icon-512.png", "/assets/icon-maskable-512.png"
 ];
 
 self.addEventListener("install", (event) => {

@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>html{background:#061421}</style>
 <script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}})();</script>
-<title>Welcome to Mokoko! Community &middot; Mokoko! Community Wiki</title>
-<meta name="description" content="Guides, rules and server information for Mokoko!, a warm old-school Minecraft community. Join at play.mokoko.org.">
+<title>Mokoko Community &middot; Minecraft Community Wiki</title>
+<meta name="description" content="Welcome to Mokoko Community — a quieter kind of Minecraft. Find guides, meet the community and join at play.mokoko.org.">
 <link rel="canonical" href="https://heyojayy-mk.pages.dev/">
-<link rel="icon" href="assets/icon-192.png">
+<link rel="icon" href="assets/brand-mark.svg" type="image/svg+xml">
 <link rel="manifest" href="assets/manifest.json">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Mokoko!">
+<meta name="apple-mobile-web-app-title" content="Mokoko Community">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" id="themeColorMeta" content="#061421">
+<meta name="theme-color" id="themeColorMeta" content="#081a32">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Bebas+Neue&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -25,7 +25,7 @@
 <noscript><style>.page-loader{display:none !important}</style></noscript>
 <link rel="preload" href="assets/shell.js" as="script">
 <link rel="preload" href="assets/app.js" as="script">
-<link rel="preload" href="assets/icon-192.png" as="image">
+<link rel="preload" href="assets/brand-mark.svg" as="image" type="image/svg+xml">
 <script src="assets/shell.js" defer></script>
 <script src="assets/app.js" defer></script>
 </head>
@@ -33,32 +33,22 @@
 
 <div class="page-loader" id="pageLoader" aria-hidden="true">
   <div class="page-loader__top">
-    <span class="page-loader__tag"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg> Mokoko! Wiki</span>
-    <span class="page-loader__tag page-loader__tag--aside">Community guides &middot; 2026</span>
+    <span class="page-loader__tag"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg> Mokoko Community</span>
+    <span class="page-loader__tag page-loader__tag--aside">A quieter kind of Minecraft</span>
   </div>
   <div class="page-loader__center">
-    <span class="page-loader__mark"><img src="assets/icon-192.png" alt=""></span>
+    <span class="page-loader__mark"><img src="assets/brand-mark.svg" alt=""></span>
     <span class="page-loader__word">Mokoko<span>!</span></span>
-    <span class="page-loader__role">A quieter kind of SMP</span>
+    <span class="page-loader__role">Find your place in the Community</span>
   </div>
   <div class="page-loader__bottom">
     <div class="page-loader__meta">
-      <span>Preparing the wiki</span>
+      <span>Settling into the snow</span>
       <span data-loader-count>000</span>
     </div>
     <div class="page-loader__bar" aria-hidden="true"><span data-loader-progress></span></div>
   </div>
 </div>
-<script>
-  window.setTimeout(function(){
-    var loader = document.getElementById('pageLoader');
-    if(loader && !loader.classList.contains('is-done')){
-      loader.classList.add('is-done');
-      document.body.classList.remove('is-loading');
-    }
-  }, 6500);
-</script>
-
 <div id="topbarSlot"></div>
 
 <div class="shell">
@@ -70,10 +60,11 @@
         <div class="hero-copy">
           <span class="kicker">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/></svg>
-            Mokoko! Community Wiki
+            Mokoko Community
           </span>
-          <h1 class="hero-title">A quieter kind of <span class="grad">SMP</span></h1>
-          <p class="hero-tag">Founded 8/8/2026 &mdash; a sanctuary for anyone who misses the honest, old-school heart of Minecraft. Claim your own piece of land, trade fairly, and enjoy the quiet rhythm of fishing or mining.</p>
+          <h1 class="hero-title">Mokoko!<br><span class="grad">Community</span></h1>
+          <p class="hero-tag">A quieter kind of Minecraft. Find your own corner of the world, build at your pace, and share the small moments with good people.</p>
+          <div class="hero-server-pill"><span class="dot"></span><span>Java &amp; Bedrock</span><span class="hero-server-divider"></span><code>play.mokoko.org</code></div>
           <div class="hero-actions">
             <a class="btn btn-brand" href="/getting-started/joining.html">
               Getting Started
@@ -84,23 +75,23 @@
             </a>
           </div>
           <div class="hero-stats" aria-label="Server at a glance">
-            <div class="hero-stat"><span class="stat-v">2026</span><span class="stat-l">Founded</span></div>
-            <div class="hero-stat"><span class="stat-v">26.2</span><span class="stat-l">Version</span></div>
+            <div class="hero-stat"><span class="stat-v">Since '26</span><span class="stat-l">Community</span></div>
+            <div class="hero-stat"><span class="stat-v">26.2</span><span class="stat-l">Minecraft</span></div>
             <div class="hero-stat"><span class="stat-v">Java+</span><span class="stat-l">Bedrock</span></div>
           </div>
         </div>
         <div class="hero-art" aria-hidden="true">
           <div class="hero-logo-frame">
-            <img src="assets/icon-512.png" alt="">
+            <img src="assets/brand-mark.svg" alt="">
           </div>
-          <span class="hero-chip"><span class="dot"></span> play.mokoko.org</span>
+          <span class="hero-chip"><span class="dot"></span> A world to call home</span>
         </div>
       </div>
     </section>
 
     <section class="home-section home-inner">
       <div class="section-head">
-        <span class="kicker">Browse</span>
+        <span class="kicker">Your next adventure</span>
         <h2>Explore the wiki</h2>
         <p>Everything you need to settle in, find your next project and make the server feel like home.</p>
       </div>
