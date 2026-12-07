@@ -543,58 +543,6 @@
     });
   }
 
-  // ---- Soft page-to-page fade ----------------------------------------------
-  function setupPageTransitions(){
-    if(prefersReducedMotion()) return;
-
-    // The fade curtain is pointer-events:none so it never changes the mouse
-    // cursor (hand -> arrow) during the hand-off. Stop any second click at the
-    // capture phase instead; the first click has already scheduled navigation.
-    document.addEventListener('click', function(e){
-      if(document.body.classList.contains('is-leaving')){
-        e.preventDefault();
-        e.stopImmediatePropagation();
-      }
-    }, true);
-
-    document.addEventListener('click', function(e){
-      if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-      if(!link) return;
-      if(link.target && link.target !== '_self') return;
-      if(link.hasAttribute('download') || link.hasAttribute('data-no-transition')) return;
-
-      var raw = link.getAttribute('href');
-      if(!raw || raw.charAt(0) === '#') return;
-
-      var url;
-      try{ url = new URL(link.href, location.href); }catch(err){ return; }
-      if(url.origin !== location.origin) return;
-      if(url.pathname === location.pathname && url.search === location.search){
-        if(url.hash) return;
-        if(url.href === location.href) return;
-      }
-
-      if(document.body.classList.contains('is-leaving')){
-        e.preventDefault();
-        return;
-      }
-
-      e.preventDefault();
-      document.body.classList.add('is-leaving');
-      window.setTimeout(function(){ window.location.href = link.href; }, 145);
-      // If navigation is cancelled, restore the current page rather than
-      // leaving its content faded out.
-      window.setTimeout(function(){ document.body.classList.remove('is-leaving'); }, 1800);
-    });
-
-    // Returning through the back/forward cache must not restore the curtain.
-    window.addEventListener('pageshow', function(){
-      document.body.classList.remove('is-leaving');
-    });
-  }
-
-  setupPageTransitions();
   buildOutline();
   addDocFooter();
   syncScrollableTables();

@@ -44,17 +44,17 @@ There is no theme switcher. The single winter palette is shared by every page.
 Typing `mokoko` on the welcome page reveals a small snowfall easter egg.
 The homepage's “Mokoko!” heading uses a looping glacier-blue and white gradient.
 
-The site also uses progressive motion: page entrances, a soft fade between
-internal pages, scroll reveals and card hover effects. Reveals reset once they
-leave the bottom of the viewport while scrolling up, so the same section fades
-in again on the next pass. The welcome page has a short branded loading screen;
-content pages fade in gently. Everything respects
+The site also uses progressive motion: a short cross-document View Transition
+between internal pages, scroll reveals and card hover effects. Browsers without
+View Transition support use normal navigation without a scripted fade or delay.
+Reveals reset once they leave the bottom of the viewport while scrolling up, so
+the same section fades in again on the next pass. The welcome page has a short
+branded loading screen. Everything respects
 `prefers-reduced-motion`, and `MOKOKO_WIKI.revealAll()` reveals any content
 still waiting below the fold.
 
-Internal links use a brief content fade while leaving the winter background
-visible during navigation. The welcome screen waits for the page and fonts, but
-has a short timeout so a stalled asset cannot hold the page open.
+The welcome screen waits for the page and fonts, but has a short timeout so a
+stalled asset cannot hold the page open.
 
 The topbar and sidebar labels live in `assets/shell.js`. Events and FAQ are
 currently marked **Soon** in the sidebar and link to dedicated coming-soon

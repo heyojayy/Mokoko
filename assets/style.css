@@ -64,6 +64,27 @@ html{
   -webkit-text-size-adjust: 100%;
 }
 
+@view-transition{
+  navigation: auto;
+}
+
+::view-transition-old(root){
+  animation: page-transition-out .16s ease both;
+}
+
+::view-transition-new(root){
+  animation: page-transition-in .22s ease both;
+}
+
+@keyframes page-transition-out{
+  to{ opacity: .94; }
+}
+
+@keyframes page-transition-in{
+  from{ opacity: .94; }
+  to{ opacity: 1; }
+}
+
 /* Keep the default native scrollbar (and its little arrow buttons) out of the
    dark theme. It is also less likely to pop while a page is repainting. */
 html::-webkit-scrollbar{
@@ -117,21 +138,6 @@ body::before{
 }
 
 body.is-loading{ overflow: hidden; }
-
-main,
-.topbar,
-nav.sidebar,
-.toc{
-  transition: opacity .16s ease, transform .16s ease;
-}
-
-body.is-leaving main,
-body.is-leaving .topbar,
-body.is-leaving nav.sidebar,
-body.is-leaving .toc{
-  opacity: .18;
-  transform: translateY(5px);
-}
 
 ::selection{
   background: var(--accent);
@@ -2114,15 +2120,7 @@ figcaption{
   to{ background-color: var(--accent); color: var(--accent-contrast); }
 }
 
-/* Page entrance */
-.topbar{ animation: topbarIn .45s cubic-bezier(.22,1,.36,1) both; }
-nav.sidebar{ animation: fadeIn .5s ease both; }
-.toc{ animation: fadeIn .5s ease .08s both; }
-
-body:not(.home) main > .eyebrow{ animation: riseIn .5s cubic-bezier(.22,1,.36,1) .04s both; }
-body:not(.home) main > h1{ animation: riseIn .6s cubic-bezier(.22,1,.36,1) .09s both; }
-body:not(.home) main > .lede{ animation: riseIn .6s cubic-bezier(.22,1,.36,1) .15s both; }
-
+/* Homepage entrance */
 body.home .hero .kicker{ animation: riseIn .55s cubic-bezier(.22,1,.36,1) .06s both; }
 body.home .hero-title{ animation: riseIn .7s cubic-bezier(.22,1,.36,1) .12s both; }
 body.home .hero-tag{ animation: riseIn .6s cubic-bezier(.22,1,.36,1) .2s both; }
@@ -2871,6 +2869,9 @@ main h2.reveal-in::before{ transition: transform .5s cubic-bezier(.22,1,.36,1) .
 }
 
 @media (prefers-reduced-motion: reduce){
+  ::view-transition-old(root),
+  ::view-transition-new(root){ animation: none; }
+
   html{ scroll-behavior: auto; }
 
   *,
