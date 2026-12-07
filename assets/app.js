@@ -4,7 +4,7 @@
 
    THEME
    ----------------------------------------------------------------------------
-   The wiki uses one cohesive Holiday/Christmas theme. Snowfall is rendered
+   The wiki uses one cohesive frosted Christmas theme. Snowfall is rendered
    once on load and skipped automatically when the visitor prefers reduced
    motion. There are no alternate themes or theme switcher.
    ========================================================================== */
