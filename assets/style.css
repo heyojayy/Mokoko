@@ -215,7 +215,7 @@ small{ font-size: .84rem; color: var(--muted); }
 }
 
 .grad{
-  background: linear-gradient(90deg, #8fc3ff, #ffffff, #ffe094, #ffffff, #8fc3ff);
+  background: linear-gradient(90deg, #8fc3ff, #ffffff, #bceeff, #ffffff, #8fc3ff);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -310,6 +310,14 @@ body.scrolled .topbar{
   -webkit-backdrop-filter: blur(16px) saturate(1.25);
   backdrop-filter: blur(16px) saturate(1.25);
   box-shadow: 0 18px 44px -36px var(--shadow-lg);
+}
+
+body.home.scrolled .topbar{
+  background: rgba(4,16,31,.32);
+  border-bottom-color: transparent;
+  -webkit-backdrop-filter: blur(10px) saturate(1.15);
+  backdrop-filter: blur(10px) saturate(1.15);
+  box-shadow: none;
 }
 
 .brand{
@@ -2094,7 +2102,7 @@ figcaption{
 
 @keyframes frost{
   from{ filter: drop-shadow(0 0 6px rgba(120,190,255,.25)); }
-  to{ filter: drop-shadow(0 0 16px rgba(246,201,103,.45)); }
+  to{ filter: drop-shadow(0 0 16px rgba(120,190,255,.48)); }
 }
 
 @keyframes livePulse{

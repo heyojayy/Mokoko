@@ -1,12 +1,12 @@
-const CACHE_NAME = "mokoko-wiki-v19";
+const CACHE_NAME = "mokoko-wiki-v20";
 const CORE_ASSETS = [
-  "/", "/index.html",
-  "/getting-started/welcome.html", "/getting-started/joining.html", "/getting-started/rules.html",
-  "/gameplay/survival.html", "/gameplay/economy.html", "/gameplay/claims.html",
-  "/gameplay/enchantments.html", "/gameplay/limits.html", "/gameplay/tv.html",
-  "/fishing/index.html", "/fishing/selling.html", "/fishing/augments.html", "/fishing/baits.html",
-  "/tycoon/restaurant-tycoon.html",
-  "/community/ranks.html", "/community/events.html", "/community/faq.html",
+  "/",
+  "/getting-started/joining", "/getting-started/rules",
+  "/gameplay/survival", "/gameplay/economy", "/gameplay/claims",
+  "/gameplay/enchantments", "/gameplay/limits", "/gameplay/tv",
+  "/fishing", "/fishing/selling", "/fishing/augments", "/fishing/baits",
+  "/tycoon/restaurant-tycoon",
+  "/community/ranks", "/community/events", "/community/faq",
   "/assets/style.css", "/assets/shell.js", "/assets/app.js", "/assets/logo.png", "/assets/manifest.json", "/assets/holiday-bg.svg", "/assets/brand-mark.svg",
   "/assets/icon-180.png", "/assets/icon-192.png", "/assets/icon-512.png", "/assets/icon-maskable-512.png"
 ];
@@ -45,6 +45,10 @@ self.addEventListener("fetch", (event) => {
     caches.match(event.request).then((cached) => {
       const networkFetch = fetch(event.request)
         .then((response) => {
+          if (event.request.mode === "navigate" && response.redirected &&
+              new URL(response.url).origin === self.location.origin) {
+            return Response.redirect(response.url, 301);
+          }
           const clean = cleanResponse(response);
           if (clean && clean.status === 200) {
             const copy = clean.clone();
