@@ -1251,16 +1251,6 @@ figcaption{
   padding: calc(var(--topbar-h) + 56px) 0 84px;
 }
 
-.hero::before{
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(46rem 34rem at 82% 24%, var(--glow-1), transparent 64%),
-    radial-gradient(38rem 30rem at 12% 82%, var(--glow-2), transparent 66%);
-}
-
 .hero::after{
   content: "";
   position: absolute;
@@ -2151,7 +2141,6 @@ body.home .hero .kicker svg{ animation: sparkle 5.5s ease-in-out infinite; }
 body.home .grad{
   animation: shine 8s linear infinite, frost 4s ease-in-out infinite alternate;
 }
-body.home .hero::before{ animation: glowFade 11s ease-in-out infinite; }
 body.home .discord-cta::before{ animation: glowPulse 8s ease-in-out infinite; }
 
 .dot{ animation: livePulse 2.8s ease-in-out infinite; }
