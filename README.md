@@ -12,16 +12,16 @@ fishing/
 tycoon/
 community/
 index.html     welcome page (served at /)
-_redirects     Cloudflare Pages clean routes and legacy URL redirects
+_redirects     Legacy welcome URL redirects
 sw.js          service worker (offline cache)
 ```
 
 The welcome content lives at `/` (`index.html`). The old
 `/getting-started/welcome.html` URL redirects to the root, so the main page URL
 stays `https://heyojayy-mk.pages.dev/`.
-Other pages use extensionless URLs, such as `/getting-started/rules`, with
-Cloudflare Pages rewriting those paths to their static HTML files. Existing
-`.html` URLs redirect to the clean form.
+Other pages use extensionless URLs, such as `/getting-started/rules`, through
+Cloudflare Pages' built-in clean URLs. No custom per-page rewrite rules are
+needed. The old `/getting-started/welcome` path redirects to the homepage.
 
 Every content page loads `assets/style.css`, the shared topbar/sidebar from
 `assets/shell.js`, and the shared behaviour from `assets/app.js`.
