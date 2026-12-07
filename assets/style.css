@@ -215,12 +215,8 @@ small{ font-size: .84rem; color: var(--muted); }
 }
 
 .grad{
-  background: linear-gradient(110deg,
-    #72d8ff 0%,
-    #8de7df 24%,
-    #a9b5ff 48%,
-    #f6d991 73%,
-    #72d8ff 100%);
+  background: linear-gradient(90deg, #8fc3ff, #ffffff, #ffe094, #ffffff, #8fc3ff);
+  background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -2092,9 +2088,13 @@ figcaption{
   50%{ transform: rotate(16deg) scale(1.12); opacity: 1; }
 }
 
-@keyframes gradientShift{
-  0%, 100%{ background-position: 0% 50%; }
-  50%{ background-position: 100% 50%; }
+@keyframes shine{
+  to{ background-position: 200% center; }
+}
+
+@keyframes frost{
+  from{ filter: drop-shadow(0 0 6px rgba(120,190,255,.25)); }
+  to{ filter: drop-shadow(0 0 16px rgba(246,201,103,.45)); }
 }
 
 @keyframes livePulse{
@@ -2142,8 +2142,7 @@ body.home .hero-art{
 body.home .hero-art::before{ animation: glowPulse 6.5s ease-in-out infinite; }
 body.home .hero .kicker svg{ animation: sparkle 5.5s ease-in-out infinite; }
 body.home .grad{
-  background-size: 200% 200%;
-  animation: gradientShift 9s ease-in-out infinite;
+  animation: shine 8s linear infinite, frost 4s ease-in-out infinite alternate;
 }
 body.home .hero::before{ animation: glowFade 11s ease-in-out infinite; }
 body.home .discord-cta::before{ animation: glowPulse 8s ease-in-out infinite; }
