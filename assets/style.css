@@ -1258,8 +1258,7 @@ figcaption{
   pointer-events: none;
   background:
     radial-gradient(46rem 34rem at 82% 24%, var(--glow-1), transparent 64%),
-    radial-gradient(38rem 30rem at 12% 82%, var(--glow-2), transparent 66%),
-    linear-gradient(to top, var(--bg) 0%, transparent 36%);
+    radial-gradient(38rem 30rem at 12% 82%, var(--glow-2), transparent 66%);
 }
 
 .hero::after{
